@@ -1,74 +1,48 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaming Clip AI</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  padding:18px;
-  background:#0d0d18;
-  color:white;
-  font-family:Arial,sans-serif;
+  margin:0;padding:16px;background:#0d0d18;
+  color:white;font-family:Arial,sans-serif
 }
 .container{max-width:700px;margin:auto}
-header{text-align:center;padding:15px 0}
+header{text-align:center;padding:15px}
 h1{color:#a78bfa;margin:5px}
 .subtitle{color:#aaa;font-size:14px}
 .card{
-  background:#1b1b2c;
-  padding:18px;
-  margin:16px 0;
-  border:1px solid #33334b;
-  border-radius:14px;
+  background:#1b1b2c;padding:18px;
+  margin:15px 0;border:1px solid #33334b;
+  border-radius:14px
 }
-h3{margin-top:0;color:#c4b5fd}
+h3{color:#c4b5fd;margin-top:0}
 input{
-  width:100%;
-  padding:12px;
-  margin:9px 0 15px;
-  border-radius:8px;
-  border:1px solid #555;
-  background:#292940;
-  color:white;
-  font-size:15px;
+  width:100%;padding:12px;margin:8px 0 15px;
+  border-radius:8px;border:1px solid #555;
+  background:#292940;color:white;font-size:15px
 }
 label{font-size:14px;color:#ddd}
-video{
-  width:100%;
-  margin-top:12px;
-  border-radius:10px;
-  background:#080810;
-}
+video{width:100%;margin-top:12px;border-radius:10px}
 button{
-  width:100%;
-  padding:14px;
-  margin-top:10px;
-  border:0;
-  border-radius:9px;
-  background:#8055f5;
-  color:white;
-  font-size:15px;
-  font-weight:bold;
+  width:100%;padding:14px;margin-top:10px;
+  border:0;border-radius:9px;background:#8055f5;
+  color:white;font-size:15px;font-weight:bold
 }
 button:disabled{opacity:.5}
 .secondary{background:#35354b}
 .download{
-  display:block;
-  text-align:center;
-  padding:14px;
-  background:#16834d;
-  color:white;
-  border-radius:9px;
-  text-decoration:none;
-  margin-top:12px;
+  display:block;text-align:center;padding:14px;
+  background:#16834d;color:white;border-radius:9px;
+  text-decoration:none;margin-top:12px
 }
 .note{font-size:13px;color:#aaa;line-height:1.6}
-#status{color:#c4b5fd;font-size:14px;line-height:1.5}
-#result{margin-top:15px}
+#status{color:#c4b5fd;font-size:14px;line-height:1.6}
 .hidden{display:none}
 </style>
 </head>
@@ -77,80 +51,76 @@ button:disabled{opacity:.5}
 <div class="container">
 
 <header>
-  <h1>🎮 GAMING CLIP AI</h1>
-  <p class="subtitle">
-    Turn Your Gaming Videos Into Amazing Clips
-  </p>
+<h1>🎮 GAMING CLIP AI</h1>
+<p class="subtitle">Create Amazing Gaming Shorts</p>
 </header>
 
 <div class="card">
-  <h3>📁 Upload Gaming Video</h3>
-
-  <input
-    type="file"
-    id="file"
-    accept="video/*"
-  >
-
-  <video id="video" controls playsinline class="hidden"></video>
-
-  <p id="duration" class="note"></p>
+<h3>📁 Upload Gaming Video</h3>
+<input type="file" id="file" accept="video/*">
+<video id="video" controls playsinline class="hidden"></video>
+<p id="duration" class="note"></p>
 </div>
 
 <div class="card">
-  <h3>✂️ Create Your Gaming Clip</h3>
+<h3>✂️ Select Your Clip</h3>
 
-  <label>Start Time (Seconds)</label>
-  <input
-    type="number"
-    id="start"
-    value="0"
-    min="0"
-    step="0.1"
-  >
+<label>Start Time (Seconds)</label>
+<input type="number" id="start" value="0" min="0" step="0.1">
 
-  <label>End Time (Seconds)</label>
-  <input
-    type="number"
-    id="end"
-    value="15"
-    min="0.1"
-    step="0.1"
-  >
+<label>End Time (Seconds)</label>
+<input type="number" id="end" value="15" min="0.1" step="0.1">
 
-  <button class="secondary" id="previewBtn">
-    ▶ Preview Selected Clip
-  </button>
-
-  <button id="createBtn">
-    🚀 CREATE & EXPORT CLIP
-  </button>
-
-  <p id="status">
-    Upload a gaming video to get started.
-  </p>
-
-  <div id="result" class="hidden">
-    <h3>✅ Your Clip Is Ready!</h3>
-    <video id="outputVideo" controls playsinline></video>
-    <a id="download" class="download" download="gaming-clip.webm">
-      ⬇ Download Your Clip
-    </a>
-  </div>
+<button class="secondary" id="previewBtn">
+▶ Preview Selected Clip
+</button>
 </div>
 
 <div class="card">
-  <h3>🎯 More Features Coming Soon</h3>
-  <p>🤖 AI Gaming Highlights</p>
-  <p>📝 Automatic Captions</p>
-  <p>📱 TikTok 9:16 Format</p>
-  <p>⚡ Smart Clip Detection</p>
+<h3>📱 Choose Export Layout</h3>
+
+<button id="fullBtn">
+📱 Export Full-Screen 9:16
+</button>
+
+<button id="blurBtn" class="secondary">
+🌌 Export Blurred Background 9:16
+</button>
+
+<button id="bothBtn" style="background:#16834d">
+🚀 EXPORT BOTH LAYOUTS
+</button>
+
+<p id="status">Upload a gaming video to get started.</p>
+
+<div id="results" class="hidden">
+<h3>✅ Your Clips Are Ready!</h3>
+
+<p>Full-Screen 9:16</p>
+<video id="fullPreview" controls playsinline></video>
+<a id="fullDownload" class="download" download="gaming-fullscreen.webm">
+⬇ Download Full-Screen Clip
+</a>
+
+<p style="margin-top:25px">Blurred Background 9:16</p>
+<video id="blurPreview" controls playsinline></video>
+<a id="blurDownload" class="download" download="gaming-blurred.webm">
+⬇ Download Blurred Clip
+</a>
+</div>
+</div>
+
+<div class="card">
+<h3>🤖 Coming Soon</h3>
+<p>AI Gaming Highlights</p>
+<p>Automatic Captions</p>
+<p>Smart Clip Detection</p>
+<p>Roblox & Minecraft Highlights</p>
 </div>
 
 <p class="note" style="text-align:center">
-  Gaming Clip AI | Version 2.0
+Gaming Clip AI | Version 3.0
 </p>
-
 </div>
 
 <script>
@@ -159,20 +129,19 @@ const video=document.getElementById("video");
 const startInput=document.getElementById("start");
 const endInput=document.getElementById("end");
 const status=document.getElementById("status");
-const createBtn=document.getElementById("createBtn");
-const previewBtn=document.getElementById("previewBtn");
-const result=document.getElementById("result");
-const outputVideo=document.getElementById("outputVideo");
-const download=document.getElementById("download");
+const buttons=[
+document.getElementById("fullBtn"),
+document.getElementById("blurBtn"),
+document.getElementById("bothBtn"),
+document.getElementById("previewBtn")
+];
 
 let videoURL=null;
-let outputURL=null;
-let recorder=null;
-let chunks=[];
-let recording=false;
+let outputURLs={full:null,blur:null};
+let busy=false;
 
-function setStatus(message){
-  status.textContent=message;
+function message(text){
+  status.textContent=text;
 }
 
 fileInput.addEventListener("change",()=>{
@@ -180,194 +149,312 @@ fileInput.addEventListener("change",()=>{
   if(!file)return;
 
   if(videoURL)URL.revokeObjectURL(videoURL);
-  if(outputURL)URL.revokeObjectURL(outputURL);
 
   videoURL=URL.createObjectURL(file);
   video.src=videoURL;
   video.classList.remove("hidden");
-  result.classList.add("hidden");
 
   video.onloadedmetadata=()=>{
-    const d=video.duration;
-    document.getElementById("duration").textContent=
-      "Video duration: "+d.toFixed(2)+" seconds";
-
     startInput.value=0;
-    endInput.value=Math.min(15,d).toFixed(1);
+    endInput.value=Math.min(15,video.duration).toFixed(1);
+    startInput.max=video.duration;
+    endInput.max=video.duration;
 
-    endInput.max=d;
-    startInput.max=d;
+    document.getElementById("duration").textContent=
+      "Duration: "+video.duration.toFixed(2)+" seconds";
 
-    setStatus("Video uploaded successfully. Ready to clip!");
+    message("Video uploaded successfully!");
   };
 });
 
-previewBtn.addEventListener("click",async()=>{
-  if(!video.src){
-    setStatus("Please upload a video first.");
-    return;
-  }
-
+function getTimes(){
   const s=Number(startInput.value);
   const e=Number(endInput.value);
 
-  if(s<0||e<=s||e>video.duration){
-    setStatus("Please enter valid start and end times.");
-    return;
-  }
-
-  video.pause();
-
-  video.currentTime=s;
-
-  video.onseeked=async()=>{
-    video.onseeked=null;
-    try{
-      await video.play();
-      setStatus("Previewing your selected clip...");
-    }catch(err){
-      setStatus("Press play on the video preview.");
-    }
-  };
-
-  video.ontimeupdate=()=>{
-    if(video.currentTime>=e){
-      video.pause();
-      video.ontimeupdate=null;
-      setStatus("Preview finished!");
-    }
-  };
-});
-
-createBtn.addEventListener("click",async()=>{
-  if(!video.src){
-    setStatus("Please upload a gaming video first.");
-    return;
-  }
-
-  if(recording)return;
-
-  const s=Number(startInput.value);
-  const e=Number(endInput.value);
+  if(!video.src||!video.videoWidth)
+    throw Error("Please upload a video first.");
 
   if(!Number.isFinite(s)||!Number.isFinite(e)||
-     s<0||e<=s||e>video.duration){
-    setStatus("Invalid clip timing. Please check your times.");
-    return;
-  }
+     s<0||e<=s||e>video.duration)
+    throw Error("Please enter valid start and end times.");
 
-  if(!video.captureStream||!window.MediaRecorder){
-    setStatus("Your browser does not support video export. Please try updated Chrome.");
-    return;
-  }
+  if(!video.captureStream&&!video.webkitCaptureStream)
+    throw Error("This browser does not support video audio capture.");
 
-  createBtn.disabled=true;
-  previewBtn.disabled=true;
-  result.classList.add("hidden");
-  chunks=[];
-  recording=true;
+  if(!window.MediaRecorder)
+    throw Error("MediaRecorder is not supported.");
 
-  try{
-    video.pause();
+  return {s,e};
+}
 
-    await new Promise((resolve,reject)=>{
-      if(Math.abs(video.currentTime-s)<0.05){
-        resolve();
-        return;
-      }
-
-      const onSeek=()=>{
-        video.removeEventListener("seeked",onSeek);
-        resolve();
-      };
-
-      video.addEventListener("seeked",onSeek,{once:true});
-      video.currentTime=s;
-
-      setTimeout(()=>{
-        reject(new Error("Video seeking timed out."));
-      },10000);
-    });
-
-    const stream=video.captureStream();
-
-    let mime="video/webm";
-
-    if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")){
-      mime="video/webm;codecs=vp9,opus";
-    }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")){
-      mime="video/webm;codecs=vp8,opus";
-    }else if(!MediaRecorder.isTypeSupported(mime)){
-      throw new Error("WebM export is not supported by this browser.");
+function seekTo(time){
+  return new Promise((resolve,reject)=>{
+    if(Math.abs(video.currentTime-time)<0.03){
+      resolve();
+      return;
     }
 
-    recorder=new MediaRecorder(stream,{mimeType:mime});
+    const timer=setTimeout(()=>{
+      reject(Error("Video seeking timed out."));
+    },10000);
 
-    recorder.ondataavailable=(event)=>{
-      if(event.data.size>0){
-        chunks.push(event.data);
-      }
-    };
+    video.addEventListener("seeked",()=>{
+      clearTimeout(timer);
+      resolve();
+    },{once:true});
 
-    recorder.onerror=()=>{
-      setStatus("Recording failed. Please try again.");
-      recording=false;
-      createBtn.disabled=false;
-      previewBtn.disabled=false;
-    };
+    video.currentTime=time;
+  });
+}
 
-    recorder.onstop=()=>{
-      const blob=new Blob(chunks,{type:mime});
-
-      if(outputURL)URL.revokeObjectURL(outputURL);
-
-      outputURL=URL.createObjectURL(blob);
-      outputVideo.src=outputURL;
-      download.href=outputURL;
-      result.classList.remove("hidden");
-
-      setStatus("Your gaming clip has been created successfully!");
-
-      recording=false;
-      createBtn.disabled=false;
-      previewBtn.disabled=false;
-    };
-
-    recorder.start(250);
+document.getElementById("previewBtn").onclick=async()=>{
+  try{
+    const {s,e}=getTimes();
+    video.pause();
+    await seekTo(s);
+    await video.play();
 
     video.ontimeupdate=()=>{
-      const progress=Math.min(
-        100,
-        ((video.currentTime-s)/(e-s))*100
-      );
-
-      setStatus("Creating clip: "+Math.round(progress)+"%");
-
       if(video.currentTime>=e){
         video.pause();
         video.ontimeupdate=null;
-
-        if(recorder&&recorder.state==="recording"){
-          recorder.stop();
-        }
+        message("Preview finished!");
       }
     };
+    message("Playing selected section...");
+  }catch(err){
+    message(err.message);
+  }
+};
 
+function makeCanvasFrame(ctx,canvas,layout){
+  const w=canvas.width;
+  const h=canvas.height;
+  const vw=video.videoWidth;
+  const vh=video.videoHeight;
+
+  ctx.clearRect(0,0,w,h);
+
+  if(layout==="blur"){
+    // Blurred full-screen background
+    const scale=Math.max(w/vw,h/vh);
+    const dw=vw*scale;
+    const dh=vh*scale;
+
+    ctx.save();
+    ctx.filter="blur(28px)";
+    ctx.drawImage(
+      video,(w-dw)/2,(h-dh)/2,dw,dh
+    );
+    ctx.restore();
+
+    // Dark overlay for better appearance
+    ctx.fillStyle="rgba(0,0,0,0.22)";
+    ctx.fillRect(0,0,w,h);
+
+    // Original gameplay centered without cropping
+    const fit=Math.min(w/vw,h/vh);
+    const fw=vw*fit;
+    const fh=vh*fit;
+
+    ctx.drawImage(
+      video,(w-fw)/2,(h-fh)/2,fw,fh
+    );
+
+  }else{
+    // Full-screen crop
+    const scale=Math.max(w/vw,h/vh);
+    const dw=vw*scale;
+    const dh=vh*scale;
+
+    ctx.drawImage(
+      video,(w-dw)/2,(h-dh)/2,dw,dh
+    );
+  }
+}
+
+async function exportLayout(layout){
+  const {s,e}=getTimes();
+
+  video.pause();
+  await seekTo(s);
+
+  const canvas=document.createElement("canvas");
+  canvas.width=720;
+  canvas.height=1280;
+
+  const ctx=canvas.getContext("2d");
+
+  makeCanvasFrame(ctx,canvas,layout);
+
+  const canvasStream=canvas.captureStream(30);
+  const sourceStream=video.captureStream?
+    video.captureStream():video.webkitCaptureStream();
+
+  const audioTracks=sourceStream.getAudioTracks();
+
+  const stream=new MediaStream([
+    ...canvasStream.getVideoTracks(),
+    ...audioTracks
+  ]);
+
+  let mime="video/webm";
+
+  if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")){
+    mime="video/webm;codecs=vp9,opus";
+  }else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")){
+    mime="video/webm;codecs=vp8,opus";
+  }else if(!MediaRecorder.isTypeSupported(mime)){
+    throw Error("WebM export is not supported.");
+  }
+
+  const chunks=[];
+  const recorder=new MediaRecorder(stream,{mimeType:mime});
+
+  const finished=new Promise((resolve,reject)=>{
+    recorder.ondataavailable=event=>{
+      if(event.data&&event.data.size>0)
+        chunks.push(event.data);
+    };
+
+    recorder.onerror=()=>reject(Error("Recording failed."));
+
+    recorder.onstop=()=>{
+      resolve(new Blob(chunks,{type:mime}));
+    };
+  });
+
+  recorder.start(500);
+
+  try{
     await video.play();
 
+    await new Promise((resolve,reject)=>{
+      let frameId;
+      let stopped=false;
+
+      function finish(){
+        if(stopped)return;
+        stopped=true;
+        cancelAnimationFrame(frameId);
+        video.pause();
+        if(recorder.state==="recording")recorder.stop();
+        resolve();
+      }
+
+      function draw(){
+        if(stopped)return;
+
+        makeCanvasFrame(ctx,canvas,layout);
+
+        const percent=Math.min(
+          100,
+          Math.round((video.currentTime-s)/(e-s)*100)
+        );
+
+        message(
+          (layout==="full"?"Full-screen":"Blurred")+
+          " export: "+percent+"%"
+        );
+
+        if(video.currentTime>=e){
+          finish();
+          return;
+        }
+
+        frameId=requestAnimationFrame(draw);
+      }
+
+      video.addEventListener("ended",finish,{once:true});
+      draw();
+
+      window.addEventListener("pagehide",()=>{
+        cancelAnimationFrame(frameId);
+      },{once:true});
+    });
+
+    const blob=await finished;
+
+    if(blob.size===0)
+      throw Error("Empty video generated. Please try again.");
+
+    return blob;
+
   }catch(error){
-    if(recorder&&recorder.state==="recording"){
-      recorder.stop();
+    if(recorder.state==="recording")recorder.stop();
+    await finished.catch(()=>{});
+    throw error;
+  }finally{
+    stream.getTracks().forEach(t=>t.stop());
+    canvasStream.getTracks().forEach(t=>t.stop());
+    sourceStream.getTracks().forEach(t=>t.stop());
+  }
+}
+
+function showResult(layout,blob){
+  if(outputURLs[layout])
+    URL.revokeObjectURL(outputURLs[layout]);
+
+  const url=URL.createObjectURL(blob);
+  outputURLs[layout]=url;
+
+  if(layout==="full"){
+    document.getElementById("fullPreview").src=url;
+    document.getElementById("fullDownload").href=url;
+    document.getElementById("fullDownload").download=
+      "gaming-fullscreen.webm";
+  }else{
+    document.getElementById("blurPreview").src=url;
+    document.getElementById("blurDownload").href=url;
+    document.getElementById("blurDownload").download=
+      "gaming-blurred.webm";
+  }
+
+  document.getElementById("results").classList.remove("hidden");
+}
+
+async function runExport(mode){
+  if(busy)return;
+
+  busy=true;
+  buttons.forEach(b=>b.disabled=true);
+
+  document.getElementById("results").classList.add("hidden");
+
+  try{
+    if(mode==="full"||mode==="both"){
+      message("Preparing full-screen video...");
+      const blob=await exportLayout("full");
+      showResult("full",blob);
+      message("Full-screen clip ready!");
     }
 
-    recording=false;
-    createBtn.disabled=false;
-    previewBtn.disabled=false;
+    if(mode==="blur"||mode==="both"){
+      message("Preparing blurred background video...");
+      const blob=await exportLayout("blur");
+      showResult("blur",blob);
+      message("Both layouts exported successfully!");
+    }
 
-    setStatus("Error: "+error.message);
+  }catch(error){
+    message("Export error: "+error.message);
+  }finally{
+    busy=false;
+    buttons.forEach(b=>b.disabled=false);
   }
-});
+}
+
+document.getElementById("fullBtn").onclick=()=>{
+  runExport("full");
+};
+
+document.getElementById("blurBtn").onclick=()=>{
+  runExport("blur");
+};
+
+document.getElementById("bothBtn").onclick=()=>{
+  runExport("both");
+};
 </script>
 </body>
-  </html>
-  
+</html>
