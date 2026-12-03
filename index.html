@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Clip AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#10101c;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+.container{max-width:700px;margin:auto}
+h1{color:#a78bfa;text-align:center}
+.subtitle{text-align:center;color:#aaa}
+.card{
+  background:#1d1d30;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+button,.upload{
+  background:#7954ef;
+  color:white;
+  padding:13px;
+  border:0;
+  border-radius:9px;
+  width:100%;
+  display:block;
+  text-align:center;
+  margin-top:12px;
+  font-size:15px;
+}
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0 15px;
+  border-radius:8px;
+  border:1px solid #555;
+  background:#292940;
+  color:white;
+}
+video{width:100%;margin-top:15px;border-radius:10px}
+label{color:#c4b5fd}
+.note{color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎮 GAMING CLIP AI</h1>
+  <p class="subtitle">Your Gaming Videos. Your Best Moments.</p>
+
+  <div class="card">
+    <h3>📁 Upload Gaming Video</h3>
+    <input type="file" id="videoFile" accept="video/*">
+    <video id="preview" controls hidden></video>
+  </div>
+
+  <div class="card">
+    <h3>✂️ Select Your Clip</h3>
+
+    <label>Start Time (seconds)</label>
+    <input type="number" id="start" value="0" min="0">
+
+    <label>End Time (seconds)</label>
+    <input type="number" id="end" value="15" min="1">
+
+    <button onclick="previewClip()">Preview Selected Clip</button>
+    <p id="message" class="note">
+      Upload a gaming video to get started.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Coming Soon</h3>
+    <p>AI Gaming Highlights</p>
+    <p>Automatic Captions</p>
+    <p>TikTok & YouTube Shorts Format</p>
+    <p>One-Click Clip Export</p>
+  </div>
+</div>
+
+<script>
+const fileInput=document.getElementById("videoFile");
+const video=document.getElementById("preview");
+const message=document.getElementById("message");
+
+fileInput.addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+  video.src=URL.createObjectURL(file);
+  video.hidden=false;
+  video.load();
+  message.textContent="Video uploaded! Select your clip times.";
+});
+
+function previewClip(){
+  if(!video.src){
+    message.textContent="Please upload a video first.";
+    return;
+  }
+  const start=Number(document.getElementById("start").value);
+  const end=Number(document.getElementById("end").value);
+
+  if(!Number.isFinite(start)||!Number.isFinite(end)||
+     start<0||end<=start||end>video.duration){
+    message.textContent="Please enter valid start and end times.";
+    return;
+  }
+
+  video.currentTime=start;
+  video.play();
+  message.textContent="Previewing selected section. Export feature is coming next!";
+  video.ontimeupdate=function(){
+    if(video.currentTime>=end){
+      video.pause();
+      video.ontimeupdate=null;
+    }
+  };
+}
+</script>
+</body>
+</html>
